@@ -113,17 +113,20 @@ onMounted(() => {
         <el-button type="primary" @click="openAddDeptDialog">+ 添加部门</el-button>
     </div>
 
-    <el-table :data="deptList" border stripe style="width: 100%" class="table-container">
-        <el-table-column type="index" label="序号" align="center" />
-        <el-table-column prop="name" label="部门名称" align="center"></el-table-column>
-        <el-table-column prop="updateTime" label="更新时间" align="center"></el-table-column>
-        <el-table-column label="操作" align="center">
-            <template #default="scope" >
-                <el-button type="primary" size="small" @click="openUpdateDeptDialog(scope.row.id)">编辑</el-button>
-                <el-button type="danger" size="small" @click="openDeleteDeptElMsgBox(scope.row.id)">删除</el-button>
-            </template>
-        </el-table-column>
-    </el-table>
+    <div  class="table-container">
+        <el-table :data="deptList" border stripe style="width: 100%">
+            <el-table-column type="index" label="序号" align="center" />
+            <el-table-column prop="name" label="部门名称" align="center"></el-table-column>
+            <el-table-column prop="updateTime" label="更新时间" align="center"></el-table-column>
+            <el-table-column label="操作" align="center">
+                <template #default="scope" >
+                    <el-button type="primary" size="small" @click="openUpdateDeptDialog(scope.row.id)">编辑</el-button>
+                    <el-button type="danger" size="small" @click="openDeleteDeptElMsgBox(scope.row.id)">删除</el-button>
+                </template>
+            </el-table-column>
+        </el-table>
+    </div>
+
 
     <el-dialog v-model="dialogFormVisible" width="500px">
         <template #title>
@@ -151,10 +154,12 @@ h1 {
 }
 .button-container {
     margin-bottom: 20px;
+    margin-left: 5vh;
+    margin-right: 20rem;
 }
 .table-container {
-    padding: 20px;
     border-radius: 4px;
+    margin-left: 5vh;
 }
 .formtitle {
     font-size: 18px;

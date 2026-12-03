@@ -1,18 +1,57 @@
 <script setup>
+import { onMounted,ref } from 'vue';
+import { ElMessage,ElMessageBox } from 'element-plus';
+import router from '@/router';
 
+const userName = JSON.parse(localStorage.getItem('loginUser'||'null')).username
 
+const logout = () => {
+  ElMessageBox.confirm(
+        '此操作将退出登录, 是否继续?',
+        '提示',
+        {
+            confirmButtonText: '确定',
+            cancelButtonText: '取消',
+            type: 'warning',
+        }
+    ).then( () => {
+        ElMessage.success('退出成功')
+        localStorage.removeItem('loginUser')
+        router.replace('/login')
+    }).catch(() => {
+        ElMessage({
+            type: 'info',
+            message: '已取消操作'
+        })
+    })
+}
+
+onMounted(()=>{
+  
+})
 </script>
 
 <template>
  
-  <el-container>
-    <el-header class="header">智能学习辅助系统</el-header>
+  <el-container class="layout">
+    <el-header class="header">
+      <span class="title">智能学习辅助系统</span>
+      <span class="right_tool">
+          <a href="">
+            <el-icon><EditPen /></el-icon> 修改密码
+          </a>
+          <span class="gap">|</span>
+          <a href="javascript:;" @click="logout">
+            <el-icon><SwitchButton /></el-icon> 退出登录  [{{userName}}]
+          </a>
+        </span>
+    </el-header>
     
     <el-container class="aside-main">
-      <el-aside width=200px class="aside">
+      <el-aside width="200px">
         <el-menu 
           router
-          default-active="$route.path"
+          :default-active="$route.path"
           class="aside-menu"
           background-color="#545c64"
           text-color="#fff"
@@ -63,19 +102,39 @@
 </template>
 
 <style scoped>
+.layout {
+  height: 100vh;
+}
 .header {
   display: flex;
-  color: #ece3e3;
-  font-size: 40px;
   height: 100px;
   align-items: center;
+  justify-content: space-between;
   background-image: linear-gradient(to right, #545c64 0%, #363738 70%);
 }
-.aside-main {
-  height: 100vh;
+.title {
+  color: white;
+  font-size: 40px;
+  font-weight: bolder;
+}
+.right_tool{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.right_tool a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #ece3e3;
+  text-decoration: none;
 }
 .aside-menu {
   height: 100%;
   border-right: none;
+  background-color: #545c64;
+}
+.gap {
+  color:#ece3e3
 }
 </style>
